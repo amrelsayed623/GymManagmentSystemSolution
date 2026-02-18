@@ -7,18 +7,18 @@ using System.Threading.Tasks;
 
 namespace GymManagmentDAL.Repostories.Interfaces
 {
-    internal interface ISessionRepository
+    internal interface ISessionRepository : IGenericRepositorycs<Session>
     {
-        //getall
-        IEnumerable<Session> GetAll();
-        //Get by id
-        Session? GetById(int id);
-        // Add
-        int Add(Session session);
-        // Update
-        int Update(Session session);
-        //Delete
-        int Delete(Session session);
+        ////getall
+        //IEnumerable<Session> GetAll();
+        ////Get by id
+        //Session? GetById(int id);
+        //// Add
+        //int Add(Session session);
+        //// Update
+        //int Update(Session session);
+        ////Delete
+        //int Delete(Session session);
 
 
 

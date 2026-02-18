@@ -7,21 +7,8 @@ using System.Threading.Tasks;
 
 namespace GymManagmentDAL.Repostories.Interfaces
 {
-    internal interface IMemberRepository
+    internal interface IMemberRepository : IGenericRepositorycs<Member>
     {
-        //getall
-        IEnumerable<Member> GetAll();
-
-        //get by id
-        Member? GetById(int id);
-
-        //add
-        int Add(Member member);
-
-        //update
-        int Update(Member member);
-
-        //Delete
-        int Delete(int id);
+      
     }
 }

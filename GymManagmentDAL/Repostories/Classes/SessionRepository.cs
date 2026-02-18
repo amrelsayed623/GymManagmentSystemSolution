@@ -9,36 +9,36 @@ using System.Threading.Tasks;
 
 namespace GymManagmentDAL.Repostories.Classes
 {
-    internal class SessionRepository : ISessionRepository
+    internal class SessionRepository : GenericRepository<Session>
     {
         private readonly GymDBContext _dbContext;
 
-        public SessionRepository(GymDBContext dbContext)
+        public SessionRepository(GymDBContext dbContext) : base(dbContext)
         {
-            _dbContext = dbContext;
+          
         }
-        public int Add(Session session)
-        {
-            _dbContext.Add(session);
-            return _dbContext.SaveChanges();
-        }
+        //public int Add(Session session)
+        //{
+        //    _dbContext.Add(session);
+        //    return _dbContext.SaveChanges();
+        //}
+          
+        //public int Delete(Session session) 
+        //{
+        //    _dbContext.Remove(session);
+        //    return _dbContext.SaveChanges();
+        //}
 
-        public int Delete(Session session) 
-        {
-            _dbContext.Remove (session);
-            return _dbContext.SaveChanges();
-        }
-
-        public IEnumerable<Session> GetAll() => _dbContext.Sessions.ToList();
+        //public IEnumerable<Session> GetAll() => _dbContext.Sessions.ToList();
 
 
-        public Session? GetById(int id) => _dbContext.Sessions.Find(id);
+        //public Session? GetById(int id) => _dbContext.Sessions.Find(id);
         
 
-        public int Update(Session session)
-        {
-            _dbContext.Update(session);
-            return _dbContext.SaveChanges();
-        }
+        //public int Update(Session session)
+        //{
+        //    _dbContext.Update(session);
+        //    return _dbContext.SaveChanges();
+        //}
     }
 }

@@ -1,4 +1,6 @@
 using GymManagmentDAL.Data.Context;
+using GymManagmentDAL.Repostories.Classes;
+using GymManagmentDAL.Repostories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace GymManagmentPL
@@ -18,6 +20,8 @@ namespace GymManagmentPL
                 option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 
             });
+            builder.Services.AddScoped(typeof(IGenericRepositorycs<>), typeof(GenericRepository<>));
+            builder.Services.AddScoped<IPlaneRepository, PlaneRepository>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

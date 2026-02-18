@@ -1,6 +1,7 @@
 ﻿using GymManagmentDAL.Data.Context;
 using GymManagmentDAL.Entities;
 using GymManagmentDAL.Repostories.Interfaces;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace GymManagmentDAL.Repostories.Classes
 {
-    internal class GenericRepository<TEntity> : IGenericRepositorycs<TEntity> where TEntity : BaseEntity, new()
+    public class GenericRepository<TEntity> : IGenericRepositorycs<TEntity> where TEntity : BaseEntity, new()
     {
         private readonly GymDBContext _dbContext;
 
@@ -31,8 +32,16 @@ namespace GymManagmentDAL.Repostories.Classes
 
 
 
-        public IEnumerable<TEntity> GetAll() => _dbContext.Set<TEntity>().ToList();
 
+        public IEnumerable<TEntity> GetAll(Func<TEntity, bool>? Condition = null)
+        {
+            if (Condition is null)
+                return _dbContext.Set<TEntity>().AsNoTracking().ToList();
+            else
+                return _dbContext.Set<TEntity>().AsNoTracking().Where(Condition).ToList();
+           
+                
+        }
 
         public TEntity? GetById(int id) => _dbContext.Set<TEntity>().Find(id);
      

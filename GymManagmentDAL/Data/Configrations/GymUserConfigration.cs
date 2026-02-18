@@ -13,7 +13,7 @@ namespace GymManagmentDAL.Data.Configrations
     {
         public void Configure(EntityTypeBuilder<T> builder)
         {
-            builder.Property(x => x.name).HasColumnType("varchar").HasMaxLength(50);
+            builder.Property(x => x.Name).HasColumnType("varchar").HasMaxLength(50);
             builder.Property(x => x.Email).HasColumnType("varchar").HasMaxLength(100);
             builder.Property(x => x.Phone).HasColumnType("varchar").HasMaxLength(11);
 

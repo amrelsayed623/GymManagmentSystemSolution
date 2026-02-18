@@ -8,10 +8,10 @@ using System.Threading.Tasks;
 
 namespace GymManagmentDAL.Repostories.Interfaces
 {
-    internal interface IGenericRepositorycs<TEntity> where TEntity : BaseEntity , new()
+    public interface IGenericRepositorycs<TEntity> where TEntity : BaseEntity , new()
     {
         // GetAll
-        IEnumerable<TEntity> GetAll();
+        IEnumerable<TEntity> GetAll(Func<TEntity,bool>? Condition=null);
       
         TEntity? GetById(int id);
         // Add

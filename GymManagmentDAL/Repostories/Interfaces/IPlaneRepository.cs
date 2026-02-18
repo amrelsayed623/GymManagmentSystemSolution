@@ -9,7 +9,7 @@ using Plane = GymManagmentDAL.Entities.Plane;
 
 namespace GymManagmentDAL.Repostories.Interfaces
 {
-    internal interface IPlaneRepository
+    public interface IPlaneRepository
     {
         IEnumerable<Plane> GetAll();
         Plane? GetById(int id);
